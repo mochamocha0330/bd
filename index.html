@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>体験入部管理</title>
+
+<style>
+body {
+  font-family: sans-serif;
+  background: #f5f5f5;
+  padding: 10px;
+}
+
+h1 {
+  text-align: center;
+}
+
+input, select, button {
+  margin: 5px 0;
+  padding: 8px;
+  width: 100%;
+  font-size: 16px;
+}
+
+button {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: white;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+
+th {
+  background: #eee;
+}
+</style>
+</head>
+
+<body>
+
+<h1>体験入部管理</h1>
+
+<input type="text" id="class" placeholder="組（例：1組）">
+<input type="number" id="number" placeholder="番号">
+<input type="text" id="name" placeholder="名前">
+
+<select id="fitness">
+  <option value="A">体力A</option>
+  <option value="B">体力B</option>
+</select>
+
+<button onclick="addData()">追加</button>
+<button onclick="showData()">一覧表示</button>
+
+<table id="table">
+  <thead>
+    <tr>
+      <th>組</th>
+      <th>番号</th>
+      <th>名前</th>
+      <th>体力</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+let dataList = [];
+
+function addData() {
+  const className = document.getElementById("class").value;
+  const number = document.getElementById("number").value;
+  const name = document.getElementById("name").value;
+  const fitness = document.getElementById("fitness").value;
+
+  if (!className || !number || !name) {
+    alert("全部入力してね");
+    return;
+  }
+
+  dataList.push({
+    class: className,
+    number: number,
+    name: name,
+    fitness: fitness
+  });
+
+  alert("追加しました");
+
+  document.getElementById("class").value = "";
+  document.getElementById("number").value = "";
+  document.getElementById("name").value = "";
+}
+
+function showData() {
+  const tbody = document.querySelector("#table tbody");
+  tbody.innerHTML = "";
+
+  dataList.forEach(d => {
+    const row = `
+      <tr>
+        <td>${d.class}</td>
+        <td>${d.number}</td>
+        <td>${d.name}</td>
+        <td>${d.fitness}</td>
+      </tr>
+    `;
+    tbody.innerHTML += row;
+  });
+}
+</script>
+
+</body>
+</html>
